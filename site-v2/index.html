@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Консультации по внедрению ИИ в повседневную работу - Ирина</title>
+  <meta name="description" content="Персональные консультации по внедрению ИИ в работу: диагностика задач, подбор инструментов, практика на реальных примерах и неделя поддержки.">
+  <link rel="icon" type="image/svg+xml" href="../brand/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @property --a {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --bg: #05070F;
+      --primary: #1E3A8A;
+      --primary-glow: #3B5BDB;
+      --accent: #F59E0B;
+      --accent-soft: #FCD34D;
+      --text: #E9EEF8;
+      --muted: #93A1B8;
+      --line: rgba(255, 255, 255, .09);
+      --glass: rgba(255, 255, 255, .04);
+      --radius: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(920px 520px at 10% -12%, rgba(59, 91, 219, .30), transparent 62%),
+        radial-gradient(720px 420px at 96% 4%, rgba(245, 158, 11, .12), transparent 60%),
+        radial-gradient(800px 500px at 50% 110%, rgba(30, 58, 138, .22), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* сетка на фоне */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 25%, transparent 78%);
+      mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 25%, transparent 78%);
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+
+    h1, h2, h3, h4, nav, .btn, .eyebrow, .price, .step-num, .badge {
+      font-family: 'Montserrat', system-ui, sans-serif;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible { outline: 3px solid rgba(245, 158, 11, .7); outline-offset: 3px; border-radius: 8px; }
+
+    ::selection { background: var(--accent); color: #162240; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 100px 0; scroll-margin-top: 96px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      text-shadow: 0 0 18px rgba(245, 158, 11, .45);
+    }
+
+    .eyebrow::before { content: ""; width: 30px; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
+
+    .section-title { font-size: clamp(28px, 3.8vw, 46px); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; color: #fff; }
+
+    .section-sub { color: var(--muted); font-size: 17px; max-width: 620px; margin-top: 16px; }
+
+    .grad {
+      background: linear-gradient(92deg, var(--accent) 5%, var(--accent-soft) 50%, var(--accent) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ---------- Стекло и неоновые карточки ---------- */
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .mc {
+      position: relative;
+      background: rgba(255, 255, 255, .03);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .mc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 1.2px;
+      background: conic-gradient(from var(--a),
+        transparent 0deg,
+        rgba(245, 158, 11, .95) 70deg,
+        rgba(252, 211, 77, .9) 95deg,
+        transparent 150deg,
+        transparent 205deg,
+        rgba(59, 91, 219, .95) 262deg,
+        transparent 322deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: mc-spin 7s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes mc-spin { to { --a: 360deg; } }
+
+    .spot { position: relative; overflow: hidden; }
+
+    .spot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .4s ease;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, .13), transparent 65%);
+    }
+
+    .spot:hover::after { opacity: 1; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(5, 7, 15, .72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner { display: flex; align-items: center; gap: 28px; height: 72px; }
+
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+
+    .logo img { width: 40px; height: 40px; border-radius: 10px; }
+
+    .logo span { font-size: 17px; color: #fff; letter-spacing: -.01em; }
+
+    .nav-links { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 600; color: var(--muted); }
+
+    .nav-links a { transition: color .2s ease, text-shadow .2s ease; }
+
+    .nav-links a:hover { color: var(--accent); text-shadow: 0 0 16px rgba(245, 158, 11, .5); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-accent {
+      background: linear-gradient(180deg, #FBBF24, var(--accent));
+      color: #172C6B;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, .35), 0 10px 34px rgba(245, 158, 11, .28);
+    }
+
+    .btn-accent:hover { box-shadow: 0 0 0 1px rgba(245, 158, 11, .6), 0 12px 44px rgba(245, 158, 11, .45); }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, .16);
+      color: var(--text);
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .btn-ghost:hover { border-color: rgba(245, 158, 11, .55); color: #fff; }
+
+    .btn-sm { padding: 11px 20px; font-size: 14px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 168px 0 100px; }
+
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, .08);
+      border: 1px solid rgba(245, 158, 11, .32);
+      color: var(--accent-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5.8vw, 72px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -.03em;
+      color: #fff;
+    }
+
+    .hero-lead { font-size: 18px; color: var(--muted); margin: 26px 0 36px; max-width: 540px; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    .hero-actions .btn-accent { padding: 19px 40px; font-size: 17px; }
+
+    .hero-stats {
+      display: flex;
+      gap: 44px;
+      margin-top: 56px;
+      padding-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat b {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.01em;
+    }
+
+    .stat span { font-size: 14px; color: var(--muted); }
+
+    .hero-visual { position: relative; }
+
+    .visual-card { padding: 52px 44px; color: var(--text); }
+
+    .visual-logo { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 30px; position: relative; z-index: 1; }
+
+    .visual-card h3 { font-size: 24px; font-weight: 700; line-height: 1.3; position: relative; z-index: 1; color: #fff; }
+
+    .visual-card p { color: rgba(233, 238, 248, .72); margin-top: 12px; font-size: 16px; position: relative; z-index: 1; }
+
+    .chip {
+      position: absolute;
+      background: rgba(10, 14, 28, .82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .chip .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(245, 158, 11, .9);
+      flex-shrink: 0;
+    }
+
+    .chip-1 { bottom: -18px; left: -20px; }
+    .chip-2 { top: 26px; right: -22px; }
+
+    /* ---------- Cards ---------- */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+
+    .card { padding: 34px 30px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 158, 11, .45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .5), 0 0 26px rgba(245, 158, 11, .10);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: rgba(245, 158, 11, .1);
+      border: 1px solid rgba(245, 158, 11, .28);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      box-shadow: 0 0 22px rgba(245, 158, 11, .12) inset;
+    }
+
+    .card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: #fff; }
+    .card p { color: var(--muted); font-size: 15.5px; }
+
+    /* ---------- Steps ---------- */
+    .steps-wrap { padding: 52px 46px; margin-top: 52px; }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+
+    .step-num {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 16px;
+      color: var(--accent);
+      text-shadow: 0 0 26px rgba(245, 158, 11, .55);
+    }
+
+    .step h3 { font-size: 17.5px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .step p { color: var(--muted); font-size: 14.5px; }
+
+    /* ---------- Pricing ---------- */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; align-items: stretch; }
+
+    .price-card { padding: 38px 32px; display: flex; flex-direction: column; position: relative; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+
+    .price-card:hover { transform: translateY(-6px); border-color: rgba(245, 158, 11, .4); box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
+
+    .price-card.featured { background: rgba(245, 158, 11, .05); }
+
+    .badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #FBBF24, var(--accent));
+      color: #172C6B;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 0 26px rgba(245, 158, 11, .5);
+    }
+
+    .price-name { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+    .price-card.featured .price-name { color: var(--accent-soft); }
+
+    .price { font-size: 42px; font-weight: 800; margin: 14px 0 4px; color: #fff; }
+    .price small { font-size: 18px; font-weight: 600; }
+
+    .price-note { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+
+    .price-list { list-style: none; margin-bottom: 32px; flex-grow: 1; }
+
+    .price-list li { position: relative; padding: 8px 0 8px 30px; font-size: 15px; color: rgba(233, 238, 248, .88); }
+
+    .price-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, .14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.5l2.5 2.5 4.5-5' fill='none' stroke='%23FCD34D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+    }
+
+    .price-card .btn { width: 100%; }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { max-width: 800px; margin: 52px auto 0; }
+
+    .faq-item { margin-bottom: 14px; overflow: hidden; transition: border-color .22s ease; }
+
+    .faq-item:hover { border-color: rgba(255, 255, 255, .16); }
+
+    .faq-item[open] { border-color: rgba(245, 158, 11, .38); }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 21px 26px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color .2s ease;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      text-shadow: 0 0 14px rgba(245, 158, 11, .6);
+    }
+
+    .faq-item[open] summary::after { content: "-"; }
+
+    .faq-item summary:hover { color: var(--accent-soft); }
+
+    .faq-body { padding: 0 26px 24px; color: var(--muted); font-size: 15.5px; }
+
+    /* ---------- CTA ---------- */
+    .cta { padding: 84px 36px; text-align: center; }
+
+    .cta h2 { font-size: clamp(30px, 5vw, 58px); font-weight: 800; letter-spacing: -.02em; color: #fff; position: relative; z-index: 1; }
+
+    .cta p { color: var(--muted); max-width: 580px; margin: 20px auto 38px; font-size: 17.5px; position: relative; z-index: 1; }
+
+    .cta .btn-accent { padding: 19px 42px; font-size: 17px; position: relative; z-index: 1; }
+
+    .cta-contacts { margin-top: 30px; font-size: 14.5px; color: rgba(233, 238, 248, .6); position: relative; z-index: 1; }
+
+    .cta-contacts a { color: var(--accent); font-weight: 600; }
+
+    .cta-contacts a:hover { text-shadow: 0 0 14px rgba(245, 158, 11, .6); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: #030509; border-top: 1px solid var(--line); padding: 48px 0; margin-top: 100px; }
+
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+    .footer-inner .logo span { color: #fff; }
+
+    .footer-nav { display: flex; gap: 22px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .footer-nav a:hover { color: var(--accent); }
+
+    .footer-copy { font-size: 13.5px; color: rgba(147, 161, 184, .65); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { max-width: 480px; }
+      .chip-1 { left: 8px; }
+      .chip-2 { right: 8px; }
+      .grid-3, .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .price-card.featured { grid-column: 1 / -1; order: -1; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 64px 0; }
+      .nav-links { display: none; }
+      .header-inner .btn { margin-left: auto; }
+      .hero { padding: 128px 0 64px; }
+      .hero-stats { flex-direction: column; gap: 18px; }
+      .grid-3, .pricing-grid, .steps { grid-template-columns: 1fr; }
+      .steps-wrap { padding: 34px 26px; }
+      .chip { position: static; margin-top: 14px; white-space: normal; }
+      .visual-card { padding: 40px 30px; }
+      .cta { padding: 60px 24px; }
+      .footer-inner { flex-direction: column; text-align: center; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="На главную">
+        <img src="../brand/logo.svg" alt="Логотип" width="40" height="40">
+        <span>Ирина - ИИ-консультант</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#who">Для кого</a>
+        <a href="#steps">Этапы</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-accent btn-sm" href="#contact">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Консультации по внедрению ИИ в повседневную работу</span>
+          <h1>ИИ в вашей работе - <span class="grad">без боли</span> и <span class="grad">лишней теории</span></h1>
+          <p class="hero-lead">
+            Персональные консультации для предпринимателей, фрилансеров и команд.
+            Подбираю инструменты под ваши задачи, настраиваю на практике и довожу до результата,
+            который заметен уже в первую неделю.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#contact">Записаться на консультацию</a>
+            <a class="btn btn-ghost" href="#steps">Как проходит работа</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>50+</b><span>консультаций проведено</span></div>
+            <div class="stat"><b>7 дней</b><span>до первого результата</span></div>
+            <div class="stat"><b>3-5 часов</b><span>экономии в неделю у клиентов</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="mc spot visual-card">
+            <img class="visual-logo" src="../brand/logo.svg" alt="Логотип" width="88" height="88">
+            <h3>ИИ как коллега, которого не надо искать и обучать</h3>
+            <p>Пишет, считает, структурирует и собирает отчеты - под вашим контролем и под вашими правилами.</p>
+          </div>
+          <div class="chip chip-1"><span class="dot"></span>Письма клиентам - 15 минут вместо часа</div>
+          <div class="chip chip-2"><span class="dot"></span>Отчет за неделю - готов, пока вы пьете кофе</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Для кого -->
+    <section id="who">
+      <div class="container">
+        <span class="eyebrow">Для кого</span>
+        <h2 class="section-title">Кому ИИ уже сегодня возвращает часы в неделю</h2>
+        <p class="section-sub">Не «когда-нибудь» и не «в идеальных условиях». Работаем с теми задачами, которые у вас на столе прямо сейчас.</p>
+        <div class="grid-3">
+          <article class="glass spot card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Фрилансерам и самозанятым</h3>
+            <p>Письма, сметы, контент-план, правки договоров. Убираем рутину и возвращаем время заказчикам, семье и отдыху.</p>
+          </article>
+          <article class="glass spot card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h3>Предпринимателям</h3>
+            <p>ИИ как сотрудник без оклада: черновики объявлений, анализ отзывов, презентации для партнеров, ответы на типовые вопросы клиентов.</p>
+          </article>
+          <article class="glass spot card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Командам и руководителям</h3>
+            <p>Протоколы планерок, отчеты, онбординг новичков, база знаний. Внедряю ИИ в процессы так, чтобы команда пользовалась, а не сопротивлялась.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Этапы -->
+    <section id="steps">
+      <div class="container">
+        <span class="eyebrow">Этапы</span>
+        <h2 class="section-title">Как проходит работа</h2>
+        <p class="section-sub">Четыре шага от «интересно, но страшно» до «не представляю, как я раньше без этого жила».</p>
+        <div class="mc spot steps-wrap">
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">01</div>
+              <h3>Диагностика</h3>
+              <p>Встреча 30 минут, бесплатно. Разбираем ваши типовые задачи и находим, где ИИ сэкономит часы, а где он не нужен.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">02</div>
+              <h3>План и инструменты</h3>
+              <p>Подбираю конкретные сервисы под ваши задачи и бюджет. Большая часть решений - на бесплатных тарифах.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">03</div>
+              <h3>Практика на ваших задачах</h3>
+              <p>Настраиваем всё вместе на реальных примерах: ваши письма, ваши документы, ваши процессы. Никаких абстрактных демо.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">04</div>
+              <h3>Неделя поддержки</h3>
+              <p>Остаюсь на связи после встреч: отвечаю на вопросы и дожимаем сложные места, пока не появится устойчивый результат.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Тарифы -->
+    <section id="pricing">
+      <div class="container">
+        <span class="eyebrow">Тарифы</span>
+        <h2 class="section-title">Форматы работы</h2>
+        <p class="section-sub">Выберите глубину погружения. В любом формате уходите с готовым результатом, а не с «надо будет попробовать».</p>
+        <div class="pricing-grid">
+          <article class="glass spot price-card">
+            <div class="price-name">Разбор</div>
+            <div class="price">6 000 <small>₽</small></div>
+            <div class="price-note">Одна встреча, 60 минут</div>
+            <ul class="price-list">
+              <li>Карта применения ИИ под ваши задачи</li>
+              <li>Список инструментов с ценами</li>
+              <li>10 готовых промптов под вашу сферу</li>
+              <li>Запись встречи в подарок</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contact">Выбрать «Разбор»</a>
+          </article>
+          <article class="mc spot price-card featured">
+            <div class="badge">Выбирают чаще</div>
+            <div class="price-name">Внедрение</div>
+            <div class="price">15 000 <small>₽</small></div>
+            <div class="price-note">3 встречи + 7 дней поддержки</div>
+            <ul class="price-list">
+              <li>Всё из тарифа «Разбор»</li>
+              <li>Настройка инструментов на практике</li>
+              <li>Личная база промптов под вашу работу</li>
+              <li>Поддержка в мессенджере 7 дней</li>
+            </ul>
+            <a class="btn btn-accent" href="#contact">Выбрать «Внедрение»</a>
+          </article>
+          <article class="glass spot price-card">
+            <div class="price-name">Команда</div>
+            <div class="price">35 000 <small>₽</small></div>
+            <div class="price-note">Воркшоп для команды до 10 человек</div>
+            <ul class="price-list">
+              <li>Живой воркшоп до 3 часов</li>
+              <li>Разбор задач каждого отдела</li>
+              <li>Регламенты безопасной работы с ИИ</li>
+              <li>Внутренняя база промптов для компании</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contact">Выбрать «Команда»</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <span class="eyebrow">Вопросы</span>
+        <h2 class="section-title">Что спрашивают перед стартом</h2>
+        <div class="faq-list">
+          <details class="glass faq-item">
+            <summary>Я никогда не пользовалась ИИ. Подойдет ли мне?</summary>
+            <div class="faq-body">Да, начинаем с нуля. Объясняю на пальцах, показываю на вашем компьютере, идём в вашем темпе. Обычно уже к концу первой встречи клиенты решают свои задачи без моей помощи.</div>
+          </details>
+          <details class="glass faq-item">
+            <summary>Придется ли покупать платные подписки?</summary>
+            <div class="faq-body">Не обязательно. Для большинства задач хватает бесплатных тарифов. Платные версии рекомендую только тогда, когда они реально окупаются, и считаем это вместе.</div>
+          </details>
+          <details class="glass faq-item">
+            <summary>А это безопасно? Мои данные не уйдут наружу?</summary>
+            <div class="faq-body">На встрече настраиваем правила работы с конфиденциальной информацией: что можно отправлять в ИИ, что нельзя и какие настройки приватности включить. Это занимает 15 минут, а спать вы будете спокойно.</div>
+          </details>
+          <details class="glass faq-item">
+            <summary>Сколько времени займет внедрение?</summary>
+            <div class="faq-body">Разбор - одна встреча. Полное внедрение занимает 2-3 недели в спокойном темпе, без отрыва от работы: по 30-40 минут практики несколько раз в неделю.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact">
+      <div class="container">
+        <div class="mc spot cta">
+          <h2>Готовы вернуть себе <span class="grad">часы в неделю</span>?</h2>
+          <p>Начните с бесплатной диагностики - 30 минут, после которых вы точно будете знать, где ИИ пригодится лично вам, а где он лишний.</p>
+          <a class="btn btn-accent" href="https://t.me/username" target="_blank" rel="noopener">Записаться на диагностику</a>
+          <div class="cta-contacts">
+            Telegram: <a href="https://t.me/username">@username</a> · Почта: <a href="mailto:hello@example.com">hello@example.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#top">
+        <img src="../brand/logo.svg" alt="Логотип" width="36" height="36">
+        <span>Ирина - ИИ-консультант</span>
+      </a>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#who">Для кого</a>
+        <a href="#steps">Этапы</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="footer-copy">© 2026. Консультации по внедрению ИИ в повседневную работу</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      document.querySelectorAll('.spot').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
