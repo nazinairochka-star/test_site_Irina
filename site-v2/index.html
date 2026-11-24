@@ -208,9 +208,15 @@
       background: linear-gradient(180deg, #FBBF24, var(--accent));
       color: #172C6B;
       box-shadow: 0 0 0 1px rgba(245, 158, 11, .35), 0 10px 34px rgba(245, 158, 11, .28);
+      animation: btn-glow 2.8s ease-in-out infinite;
     }
 
     .btn-accent:hover { box-shadow: 0 0 0 1px rgba(245, 158, 11, .6), 0 12px 44px rgba(245, 158, 11, .45); }
+
+    @keyframes btn-glow {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(245, 158, 11, .35), 0 10px 30px rgba(245, 158, 11, .25), 0 0 0 0 rgba(245, 158, 11, .35); }
+      50% { box-shadow: 0 0 0 1px rgba(245, 158, 11, .55), 0 10px 38px rgba(245, 158, 11, .45), 0 0 32px 6px rgba(245, 158, 11, .30); }
+    }
 
     .btn-ghost {
       border-color: rgba(255, 255, 255, .16);
@@ -219,6 +225,22 @@
     }
 
     .btn-ghost:hover { border-color: rgba(245, 158, 11, .55); color: #fff; }
+
+    .btn-accent { position: relative; overflow: hidden; isolation: isolate; }
+    .btn-accent::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      transform: translateX(-170%) skewX(-18deg);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .btn-accent:hover::after, .btn-accent.wave::after { animation: btn-shine .9s ease forwards; }
+    @keyframes btn-shine { to { transform: translateX(360%) skewX(-18deg); } }
 
     .btn-sm { padding: 11px 20px; font-size: 14px; }
 
@@ -744,6 +766,16 @@
         });
       });
     })();
+  </script>
+
+  <script>
+    document.querySelectorAll('.btn-accent').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.classList.remove('wave');
+        void btn.offsetWidth;
+        btn.classList.add('wave');
+      });
+    });
   </script>
 
 </body>

@@ -117,14 +117,35 @@
 
     .btn:hover { transform: translateY(-2px); }
 
-    .btn-accent { background: var(--accent); color: var(--primary-dark); box-shadow: 0 6px 18px rgba(245, 158, 11, .35); }
+    .btn-accent { background: var(--accent); color: var(--primary-dark); box-shadow: 0 6px 18px rgba(245, 158, 11, .35); animation: btn-glow 2.8s ease-in-out infinite; }
     .btn-accent:hover { background: #E8920A; }
+
+    @keyframes btn-glow {
+      0%, 100% { box-shadow: 0 6px 18px rgba(245, 158, 11, .30), 0 0 0 0 rgba(245, 158, 11, .40); }
+      50% { box-shadow: 0 6px 24px rgba(245, 158, 11, .55), 0 0 26px 5px rgba(245, 158, 11, .35); }
+    }
 
     .btn-outline { border-color: var(--primary); color: var(--primary); background: transparent; }
     .btn-outline:hover { background: var(--primary-soft); }
 
     .btn-light { background: var(--white); color: var(--primary); }
     .btn-sm { padding: 10px 18px; font-size: 14px; }
+
+    .btn-accent { position: relative; overflow: hidden; isolation: isolate; }
+    .btn-accent::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      transform: translateX(-170%) skewX(-18deg);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .btn-accent:hover::after, .btn-accent.wave::after { animation: btn-shine .9s ease forwards; }
+    @keyframes btn-shine { to { transform: translateX(360%) skewX(-18deg); } }
 
     /* ---------- Hero ---------- */
     .hero { padding: 72px 0 88px; }
@@ -668,6 +689,16 @@
       <div class="footer-copy">© 2026. Консультации по внедрению ИИ в повседневную работу</div>
     </div>
   </footer>
+
+  <script>
+    document.querySelectorAll('.btn-accent').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.classList.remove('wave');
+        void btn.offsetWidth;
+        btn.classList.add('wave');
+      });
+    });
+  </script>
 
 </body>
 </html>
